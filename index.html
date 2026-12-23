@@ -1,0 +1,208 @@
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoveConnect - Dating App</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app {
+    background: white;
+    width: 350px;
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+header {
+    background: #ff416c;
+    color: white;
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 26px;
+}
+
+.profile {
+    padding: 20px;
+}
+
+.profile img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.profile h2 {
+    margin-top: 15px;
+    color: #333;
+}
+
+.profile p {
+    color: #777;
+    margin-top: 8px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+}
+
+button {
+    border: none;
+    padding: 15px 25px;
+    border-radius: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dislike {
+    background: #eee;
+}
+
+.like {
+    background: #ff416c;
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#message {
+    padding: 15px;
+    color: #ff416c;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <header>
+        <h1>❤️ LoveConnect</h1>
+        <p>Find Your Perfect Match</p>
+    </header>
+
+    <div class="profile">
+        <img id="photo"
+        src="https://randomuser.me/api/portraits/women/44.jpg">
+
+        <h2 id="name">Priya, 23</h2>
+
+        <p id="bio">Love travelling, music and coffee ☕</p>
+    </div>
+
+    <div class="buttons">
+        <button class="dislike" onclick="nextProfile('dislike')">
+            ❌
+        </button>
+
+        <button class="like" onclick="nextProfile('like')">
+            ❤️
+        </button>
+    </div>
+
+    <div id="message">
+        Swipe or click to find your match!
+    </div>
+
+</div>
+
+<script>
+
+const profiles = [
+    {
+        name: "Priya, 23",
+        bio: "Love travelling, music and coffee ☕",
+        photo: "https://randomuser.me/api/portraits/women/44.jpg"
+    },
+    {
+        name: "Anjali, 24",
+        bio: "Dancing, movies and adventures 🎵",
+        photo: "https://randomuser.me/api/portraits/women/68.jpg"
+    },
+    {
+        name: "Sneha, 22",
+        bio: "Nature lover and foodie 🌸",
+        photo: "https://randomuser.me/api/portraits/women/32.jpg"
+    },
+    {
+        name: "Riya, 25",
+        bio: "Fitness, travel and photography 📸",
+        photo: "https://randomuser.me/api/portraits/women/65.jpg"
+    }
+];
+
+let index = 0;
+
+function nextProfile(action) {
+
+    if (action === "like") {
+        document.getElementById("message").innerHTML =
+        "❤️ You liked this profile!";
+    } else {
+        document.getElementById("message").innerHTML =
+        "❌ Profile skipped!";
+    }
+
+    index++;
+
+    if (index >= profiles.length) {
+        document.getElementById("name").innerHTML =
+        "No More Profiles!";
+
+        document.getElementById("bio").innerHTML =
+        "Come back later for more matches ❤️";
+
+        document.getElementById("photo").src =
+        "https://via.placeholder.com/350?text=No+More+Profiles";
+
+        return;
+    }
+
+    setTimeout(() => {
+        document.getElementById("name").innerHTML =
+        profiles[index].name;
+
+        document.getElementById("bio").innerHTML =
+        profiles[index].bio;
+
+        document.getElementById("photo").src =
+        profiles[index].photo;
+
+        document.getElementById("message").innerHTML =
+        "Find your perfect match! ❤️";
+
+    }, 500);
+}
+
+</script>
+
+</body>
+</html>
+
+Copied
